@@ -75,6 +75,30 @@ public class Rectangle : Shape
     }
 }
 
+// Interface for movable objects
+public interface IMovable
+{
+    void Move();
+}
+
+// Car class implementing IMovable
+public class Car : IMovable
+{
+    public void Move()
+    {
+        Console.WriteLine("Car is moving");
+    }
+}
+
+// Bicycle class implementing IMovable
+public class Bicycle : IMovable
+{
+    public void Move()
+    {
+        Console.WriteLine("Bicycle is moving");
+    }
+}
+
 class Program
 {
     static void Main(string[] args)
@@ -103,6 +127,18 @@ class Program
         // Display areas
         Console.WriteLine($"\nArea of circle with radius {circle.Radius}: {circle.GetArea():F2}");
         Console.WriteLine($"Area of rectangle {rectangle.Width}x{rectangle.Height}: {rectangle.GetArea():F2}");
+
+        Console.WriteLine("\n=== Moving Objects ===");
+        // Create instances of movable objects
+        IMovable myCar = new Car();
+        IMovable myBicycle = new Bicycle();
+
+        // Call Move on each movable object
+        Console.WriteLine("\nCar movement: ");
+        myCar.Move();
+
+        Console.WriteLine("\nBicycle movement: ");
+        myBicycle.Move();
 
         // Keep the console window open
         Console.WriteLine("\nPress any key to exit...");
